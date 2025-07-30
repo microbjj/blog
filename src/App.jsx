@@ -1,11 +1,11 @@
 import { Route, Routes } from 'react-router'
 import { Header } from './components/index.js'
+import { Footer } from './components/footer/Footer.jsx'
 
 export function App() {
 	const Main = ({ children }) => (
 		<div className="grow flex flex-col px-4 py-8 mt-30 bg-amber-100">{children}</div>
 	)
-	const Footer = () => <div className="px-4 py-8">Footer</div>
 	return (
 		<div className="flex flex-col h-screen container m-auto bg-white">
 			<Header />
