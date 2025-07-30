@@ -1,5 +1,5 @@
-import {ROLES} from "./constants";
-import {removeComment} from './session'
+import { ROLES } from './constants'
+import { removeComment } from './session'
 
 export const createSession = (roleId) => {
 	const session = {
@@ -7,7 +7,7 @@ export const createSession = (roleId) => {
 			Object.keys(createSession).forEach((key) => {
 				delete createSession[key]
 			})
-		}
+		},
 	}
 
 	switch (roleId) {

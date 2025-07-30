@@ -1,7 +1,7 @@
-import {getUser} from "./get-user.js";
-import {createSession} from "./create-session.js";
-import {createUser} from "./create-user.js";
-import {ROLES} from "./constants";
+import { getUser } from './get-user.js'
+import { createSession } from './create-session.js'
+import { createUser } from './create-user.js'
+import { ROLES } from './constants'
 
 export const server = {
 	async authorize(authLogin, authPassword) {
