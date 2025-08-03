@@ -1,7 +1,8 @@
 import { getUser } from './get-user.js'
 import { createSession } from './create-session.js'
 import { createUser } from './create-user.js'
-import { ROLES } from './constants'
+import { ROLES } from '../constants'
+import { sessions } from './sessions.js'
 
 export const server = {
 	async authorize(authLogin, authPassword) {
@@ -22,7 +23,12 @@ export const server = {
 
 		return {
 			error: null,
-			res: createSession(user.role_id),
+			res: {
+				id: user.id,
+				login: user.login,
+				roleId: user.role_id,
+				session: sessions.create(user),
+			},
 		}
 	},
 
@@ -40,7 +46,12 @@ export const server = {
 
 		return {
 			error: null,
-			res: createSession(ROLES.READER),
+			res: {
+				id: user.id,
+				login: user.login,
+				roleId: ROLES.READER,
+				session: sessions.create(user),
+			},
 		}
 	},
 }

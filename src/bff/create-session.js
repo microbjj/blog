@@ -1,4 +1,4 @@
-import { ROLES } from './constants'
+import { ROLES } from '../constants'
 import { removeComment } from './session'
 
 export const createSession = (roleId) => {

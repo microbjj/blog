@@ -1,18 +1,14 @@
 import { Link, useNavigate } from 'react-router'
+import { Button } from '../button/Button.jsx'
 
 export function Controls() {
 	const navigate = useNavigate()
 
 	return (
 		<div className="flex flex-col gap-y-2 w-[215px] items-end">
-			<div className="flex gap-x-2">
-				<Link
-					to="/login"
-					className="border border-gray-500 rounded-md px-4 py-1 hover:text-white hover:bg-blue-950"
-				>
-					Войти
-				</Link>
-			</div>
+			<Link to="/login">
+				<Button>Войти</Button>
+			</Link>
 			<div className="flex gap-x-4">
 				<button
 					onClick={() => navigate(-1)}

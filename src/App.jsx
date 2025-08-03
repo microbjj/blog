@@ -1,18 +1,19 @@
 import { Route, Routes } from 'react-router'
 import { Header } from './components/index.js'
 import { Footer } from './components/footer/Footer.jsx'
+import { Auth, Home } from './pages'
 
 export function App() {
 	const Main = ({ children }) => (
-		<div className="grow flex flex-col px-4 py-8 mt-30 bg-amber-100">{children}</div>
+		<div className="grow flex flex-col px-4 py-8 mt-30 bg-white">{children}</div>
 	)
 	return (
 		<div className="flex flex-col h-screen container m-auto bg-white">
 			<Header />
 			<Main>
 				<Routes>
-					<Route path="/" element={<div>Главная страница</div>} />
-					<Route path="/login" element={<div>Авторизация</div>} />
+					<Route path="/" element={<Home />} />
+					<Route path="/login" element={<Auth />} />
 					<Route path="/register" element={<div>Регистрация</div>} />
 					<Route path="/users" element={<div>Пользователи</div>} />
 					<Route path="/post" element={<div>Новая статья</div>} />

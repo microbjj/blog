@@ -1,0 +1,22 @@
+import { ROLES } from '../constants'
+import { ACTION_TYPE } from '../actions/index.js'
+
+const initUserState = {
+	id: null,
+	login: null,
+	roleId: ROLES.GUEST,
+	session: null,
+}
+
+export const userReducer = (state = initUserState, action) => {
+	switch (action.type) {
+		case ACTION_TYPE.SET_USER: {
+			return {
+				...state,
+				...action.payload,
+			}
+		}
+		default:
+			return state
+	}
+}
