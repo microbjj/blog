@@ -54,4 +54,8 @@ export const server = {
 			},
 		}
 	},
+
+	async logout(session) {
+		sessions.remove(session)
+	},
 }

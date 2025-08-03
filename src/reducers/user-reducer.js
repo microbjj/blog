@@ -16,6 +16,9 @@ export const userReducer = (state = initUserState, action) => {
 				...action.payload,
 			}
 		}
+		case ACTION_TYPE.LOGOUT: {
+			return initUserState
+		}
 		default:
 			return state
 	}
