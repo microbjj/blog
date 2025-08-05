@@ -1,7 +1,6 @@
 import { Route, Routes } from 'react-router'
-import { Header } from './components/index.js'
-import { Footer } from './components/footer/Footer.jsx'
-import { Auth, Home } from './pages'
+import { Auth, Home, Register } from './pages'
+import { Footer, Header } from './components/index.js'
 
 export function App() {
 	const Main = ({ children }) => (
@@ -14,7 +13,7 @@ export function App() {
 				<Routes>
 					<Route path="/" element={<Home />} />
 					<Route path="/login" element={<Auth />} />
-					<Route path="/register" element={<div>Регистрация</div>} />
+					<Route path="/register" element={<Register />} />
 					<Route path="/users" element={<div>Пользователи</div>} />
 					<Route path="/post" element={<div>Новая статья</div>} />
 					<Route path="/post/:postId" element={<div>Статья</div>} />

@@ -26,7 +26,7 @@ export function Controls() {
 				</Link>
 			) : (
 				<div className="flex gap-x-3 items-center">
-					<div>{login}</div>
+					<div className="font-bold">{login}</div>
 					<button
 						onClick={userLogout}
 						className="text-xl cursor-pointer hover:text-blue-950"

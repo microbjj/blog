@@ -3,7 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
 import { server } from '../../bff/server.js'
 import { useState } from 'react'
-import { Button, Input } from '../../components'
+import { AuthFormError, Button, Input } from '../../components'
 import { Link, useNavigate } from 'react-router'
 import { setUser } from '../../actions/index.js'
 import { useDispatch } from 'react-redux'
@@ -73,31 +73,23 @@ export function Auth() {
 			>
 				<Input
 					type="text"
-					placeholder="Логин.."
+					placeholder="Логин"
 					{...register('login', { onChange: () => setAuthError(null) })}
 				/>
 				<Input
 					type="password"
-					placeholder="Пароль.."
+					placeholder="Пароль"
 					{...register('password', { onChange: () => setAuthError(null) })}
 				/>
 				<Button disabled={!!formErrors}>Войти</Button>
 			</form>
-			{errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+			{errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
 			<Link
 				className="inline-flex w-full justify-start text-sm underline"
 				to="/register"
 			>
 				Регистрация
 			</Link>
-		</div>
-	)
-}
-
-const ErrorMessage = ({ children }) => {
-	return (
-		<div className="w-full text-center bg-red-500 text-sm text-white py-1 px-2 rounded-md mb-1 ">
-			{children}
 		</div>
 	)
 }

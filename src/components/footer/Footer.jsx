@@ -16,7 +16,6 @@ export function Footer() {
 				{ headers },
 			)
 			const weather = await reponse.json()
-			console.log(weather)
 			setWeather(weather)
 		}
 		getWeather()

@@ -1,3 +1,5 @@
+export * from './auth-form-error/AuthFormError'
+export * from './button/Button'
+export * from './footer/Footer'
 export * from './header/Header'
 export * from './input/Input'
-export * from './button/Button'

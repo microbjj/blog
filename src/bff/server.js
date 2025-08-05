@@ -7,6 +7,7 @@ import { sessions } from './sessions.js'
 export const server = {
 	async authorize(authLogin, authPassword) {
 		const user = await getUser(authLogin)
+
 		if (!user) {
 			return {
 				error: 'Пользователь не найден',
@@ -42,15 +43,15 @@ export const server = {
 			}
 		}
 
-		await createUser(regLogin, regPassword, ROLES.READER)
-
+		const newUser = await createUser(regLogin, regPassword, ROLES.READER)
+		console.log(newUser)
 		return {
 			error: null,
 			res: {
-				id: user.id,
-				login: user.login,
+				id: newUser.id,
+				login: newUser.login,
 				roleId: ROLES.READER,
-				session: sessions.create(user),
+				session: sessions.create(newUser),
 			},
 		}
 	},
