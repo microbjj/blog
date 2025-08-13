@@ -1,0 +1,74 @@
+import { UserRow } from './components/UserRow.jsx'
+import { useServerRequest } from '../../hooks/index.js'
+import { useEffect, useState } from 'react'
+import { Content } from '../../components'
+import { ROLE } from '../../constants/index.js'
+
+export function Users() {
+	const requestServer = useServerRequest()
+	const [roles, setRoles] = useState([])
+	const [users, setUsers] = useState([])
+	const [shoudUpdateUserList, setShoudUpdateUserList] = useState(false)
+	const [errorMessage, setErrorMessage] = useState(null)
+
+	useEffect(() => {
+		const fetchRoles = async () => {
+			try {
+				const [rolesRes, usersRes] = await Promise.all([
+					requestServer('fetchRoles'),
+					requestServer('fetchUsers'),
+				])
+
+				if (!rolesRes || !usersRes) {
+					setErrorMessage('Сервер вернул пустой ответ')
+					return
+				}
+
+				if (usersRes.error || rolesRes.error) {
+					setErrorMessage(usersRes.error || rolesRes.error)
+					return
+				}
+
+				setUsers(usersRes.res)
+				setRoles(rolesRes.res)
+			} catch (error) {
+				setErrorMessage('Ошибка при загрузке данных')
+				console.error(error)
+			}
+		}
+		void fetchRoles()
+	}, [shoudUpdateUserList])
+
+	const onUserDelete = async (userId) => {
+		await requestServer('deleteCurrentUser', userId)
+		setShoudUpdateUserList(!shoudUpdateUserList)
+	}
+
+	return (
+		<div className="flex flex-col self-center ">
+			<Content error={errorMessage}>
+				<h2 className="font-bold text-xl self-center mb-4">Пользователи</h2>
+				<div className="w-xl">
+					<div className="flex mb-2 px-4">
+						<div className="w-43">Логин</div>
+						<div className="w-53">Дата регистрации</div>
+						<div>Роль</div>
+					</div>
+					<div className="flex flex-col gap-y-2">
+						{users.map(({ id, login, registeredAt, roleId }) => (
+							<UserRow
+								key={id}
+								login={login}
+								registeredAt={registeredAt}
+								roleId={roleId}
+								roles={roles.filter((role) => role.id !== ROLE.GUEST)}
+								id={id}
+								onCurrentUserDelete={() => onUserDelete(id)}
+							/>
+						))}
+					</div>
+				</div>
+			</Content>
+		</div>
+	)
+}

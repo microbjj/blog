@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router'
 import { Button } from '../button/Button.jsx'
 import { useDispatch, useSelector } from 'react-redux'
 import { SelectUserLogin, selectUserRole, SelectUserSession } from '../../selectors'
-import { ROLES } from '../../constants'
+import { ROLE } from '../../constants'
 import { logout } from '../../actions'
 
 export function Controls() {
@@ -20,7 +20,7 @@ export function Controls() {
 
 	return (
 		<div className="flex flex-col gap-y-2 w-[215px] items-end">
-			{roleId === ROLES.GUEST ? (
+			{roleId === ROLE.GUEST ? (
 				<Link to="/login">
 					<Button>Войти</Button>
 				</Link>

@@ -1,10 +1,10 @@
-import { ROLES } from '../constants'
+import { ROLE } from '../constants'
 import { ACTION_TYPE } from '../actions/index.js'
 
 const initUserState = {
 	id: null,
 	login: null,
-	roleId: ROLES.GUEST,
+	roleId: ROLE.GUEST,
 	session: null,
 }
 

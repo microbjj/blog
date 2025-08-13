@@ -1,4 +1,4 @@
-import { getRegisteredDate } from './generate-date.js'
+import { getRegisteredDate } from '../utils'
 
 export const createUser = async (login, password, role_id) => {
 	const response = await fetch('http://localhost:3005/users', {

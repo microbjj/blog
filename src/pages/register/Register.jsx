@@ -1,7 +1,7 @@
 import * as yup from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
-import { server } from '../../bff/server.js'
+import { server } from '../../bff'
 import { useState } from 'react'
 import { AuthFormError, Button, Input } from '../../components'
 import { useNavigate } from 'react-router'

@@ -1,0 +1,32 @@
+import { getUser } from '../api/get-user.js'
+import { sessions } from '../sessions.js'
+
+export const auth = async (authLogin, authPassword) => {
+	const user = await getUser(authLogin)
+
+	if (!user) {
+		return {
+			error: 'Пользователь не найден',
+			res: null,
+		}
+	}
+
+	const { id, login, password, roleId } = user
+
+	if (authPassword !== password) {
+		return {
+			error: 'Неверный логин или пароль',
+			res: null,
+		}
+	}
+
+	return {
+		error: null,
+		res: {
+			id,
+			login,
+			roleId,
+			session: sessions.create(user),
+		},
+	}
+}

@@ -31,7 +31,7 @@ export function Footer() {
 				<div>Новосибирск, {currentDate}</div>
 				<div>
 					{weather
-						? `${weather.fact.temp}°C, влажность ${weather.fact.humidity}%`
+						? `${weather.fact?.temp}°C, влажность ${weather.fact?.humidity}%`
 						: 'Загрузка..'}
 				</div>
 			</div>
