@@ -1,8 +1,8 @@
 import { UserRow } from './components/UserRow.jsx'
-import { useServerRequest } from '../../hooks/index.js'
+import { useServerRequest } from '@/hooks/index.js'
 import { useEffect, useState } from 'react'
-import { Content } from '../../components'
-import { ROLE } from '../../constants/index.js'
+import { Content } from '@/components'
+import { ROLE } from '@/constants/index.js'
 
 export function Users() {
 	const requestServer = useServerRequest()

@@ -1,5 +1,5 @@
-import { getUser } from '../api/get-user.js'
-import { sessions } from '../sessions.js'
+import { getUser } from '@/bff/api'
+import { sessions } from '@/bff/sessions'
 
 export const auth = async (authLogin, authPassword) => {
 	const user = await getUser(authLogin)
@@ -20,13 +20,15 @@ export const auth = async (authLogin, authPassword) => {
 		}
 	}
 
+	const hash = await sessions.create(user)
+
 	return {
 		error: null,
 		res: {
 			id,
 			login,
 			roleId,
-			session: sessions.create(user),
+			session: hash,
 		},
 	}
 }

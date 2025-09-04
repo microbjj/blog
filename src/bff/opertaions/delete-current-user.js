@@ -1,11 +1,12 @@
-import { sessions } from '../sessions.js'
-import { ROLE } from '../constants'
-import { deleteUser, setUserRole } from '../api/index.js'
+import { ROLE } from '@/constants'
+import { sessions } from '@/bff/sessions'
+import { deleteUser } from '@/bff/api'
 
 export const deleteCurrentUser = async (userSession, userId) => {
 	const accessRoles = [ROLE.ADMINISTRATOR]
 
-	if (!sessions.access(userSession, accessRoles)) {
+	const access = await sessions.access(userSession, accessRoles)
+	if (!access) {
 		return {
 			error: 'Доступ запрещен',
 			res: null,

@@ -60,6 +60,7 @@ export function Register() {
 				return
 			}
 			dispatch(setUser(res))
+			sessionStorage.setItem('userData', JSON.stringify(res))
 			navigate('/')
 		} catch (error) {
 			console.error('Непредвиденная ошибка:', error)

@@ -1,5 +1,5 @@
-import { ROLE } from '../constants'
-import { ACTION_TYPE } from '../actions/index.js'
+import { ROLE } from '@/constants'
+import { ACTION_TYPE } from '@/actions/index.js'
 
 const initUserState = {
 	id: null,

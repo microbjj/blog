@@ -1,10 +1,7 @@
-import { userDTO } from '../dto/index.js'
-
 export const getUsers = async () => {
 	const response = await fetch('http://localhost:3005/users')
-	if (response.ok) {
-		const users = await response.json()
-		return users.map(userDTO)
+	if (!response.ok) {
+		throw new Error(`Ошибка при запросе пользователей!`)
 	}
-	return [] // если пользователь не найден или ошибка
+	return await response.json()
 }

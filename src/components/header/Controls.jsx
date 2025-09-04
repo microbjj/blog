@@ -1,9 +1,9 @@
 import { Link, useNavigate } from 'react-router'
-import { Button } from '../button/Button.jsx'
 import { useDispatch, useSelector } from 'react-redux'
-import { SelectUserLogin, selectUserRole, SelectUserSession } from '../../selectors'
-import { ROLE } from '../../constants'
-import { logout } from '../../actions'
+import { SelectUserLogin, selectUserRole, SelectUserSession } from '@/selectors'
+import { ROLE } from '@/constants'
+import { logout } from '@/actions'
+import { Button } from '@/components'
 
 export function Controls() {
 	const navigate = useNavigate()
@@ -15,6 +15,7 @@ export function Controls() {
 
 	const userLogout = () => {
 		dispatch(logout(session))
+		sessionStorage.removeItem('userData')
 		navigate('login')
 	}
 
@@ -43,7 +44,7 @@ export function Controls() {
 				>
 					<i className="fa fa-backward" aria-hidden="true"></i>
 				</button>
-				<Link to="/post" className="cursor-pointer hover:text-blue-950">
+				<Link to="/posts" className="cursor-pointer hover:text-blue-950">
 					<i className="fa fa-file-text-o" aria-hidden="true"></i>
 				</Link>
 				<Link to="/users" className="cursor-pointer hover:text-blue-950">

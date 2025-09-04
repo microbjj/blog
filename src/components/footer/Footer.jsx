@@ -18,7 +18,8 @@ export function Footer() {
 			const weather = await reponse.json()
 			setWeather(weather)
 		}
-		getWeather()
+		// TODO сделать новое апи погоды
+		// getWeather()
 	}, [])
 	return (
 		<div className="px-10 py-4 flex justify-between items-center text-base font-bold">
@@ -29,11 +30,7 @@ export function Footer() {
 
 			<div className="flex flex-col gy-2">
 				<div>Новосибирск, {currentDate}</div>
-				<div>
-					{weather
-						? `${weather.fact?.temp}°C, влажность ${weather.fact?.humidity}%`
-						: 'Загрузка..'}
-				</div>
+				<div>{weather ? `111°C, влажность 111%` : 'Загрузка..'}</div>
 			</div>
 		</div>
 	)

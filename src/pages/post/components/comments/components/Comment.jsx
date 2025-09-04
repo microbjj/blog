@@ -1,0 +1,23 @@
+export const Comment = ({ author, content, publishedAt }) => {
+	return (
+		<div className="flex items-start gap-x-2">
+			<div className="flex flex-col gap-y-1 w-[550px] border px-2 py-1">
+				<div className="flex justify-between">
+					<div className="flex items-center gap-x-1">
+						<i className="fa fa-user-circle-o" aria-hidden="true"></i>
+						{author}
+					</div>
+
+					<div>
+						<i className="fa fa-calendar-o mr-2" aria-hidden="true"></i>
+						{new Date(publishedAt).toLocaleString('RU')}
+					</div>
+				</div>
+				<div>{content}</div>
+			</div>
+			<div className="text-[18px]">
+				<i className="fa fa-trash-o mt-1" aria-hidden="true"></i>
+			</div>
+		</div>
+	)
+}

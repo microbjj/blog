@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux'
-import { SelectUserSession } from '../selectors'
-import { server } from '../bff'
+import { SelectUserSession } from '@/selectors'
+import { server } from '@/bff'
 import { useCallback } from 'react'
 
 export const useServerRequest = () => {
@@ -8,7 +8,7 @@ export const useServerRequest = () => {
 
 	return useCallback(
 		(operation, ...params) => {
-			const request = ['register', 'auth'].includes(operation)
+			const request = ['register', 'auth', 'fetchPost'].includes(operation)
 				? params
 				: [session, ...params]
 			return server[operation](...request)

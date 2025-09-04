@@ -1,0 +1,54 @@
+import { useState } from 'react'
+import { Comment } from '@/pages/post/components/comments/components/Comment'
+import { useDispatch, useSelector } from 'react-redux'
+import { selectUserId } from '@/selectors'
+import { useServerRequest } from '@/hooks'
+import { addCommentAsync } from '@/actions'
+
+export function Comments({ comments, postId }) {
+	const [newComment, setNewComment] = useState('')
+	const dispatch = useDispatch()
+	const userId = useSelector(selectUserId)
+	const requestServer = useServerRequest()
+
+	const OnNewCommentAdd = (postId, userId, content) => {
+		if (!userId) {
+			console.log('Войдите, чтобы оставлять комментарии')
+			return
+		}
+		if (!content) {
+			console.log('Комментарий не может быть пустым')
+			return
+		}
+		dispatch(addCommentAsync(requestServer, postId, userId, content))
+		setNewComment('')
+	}
+	return (
+		<div className="flex flex-col items-center w-full">
+			<div className="flex gap-x-2 mb-3">
+				<textarea
+					name="comment"
+					value={newComment}
+					onChange={(event) => setNewComment(event.target.value)}
+					placeholder="Комментарий..."
+					className="border w-[550px] h-[120px] px-2 py-1 resize-none"
+				></textarea>
+				<i
+					className="fa fa-paper-plane-o mt-1 cursor-pointer"
+					aria-hidden="true"
+					onClick={() => OnNewCommentAdd(postId, userId, newComment)}
+				></i>
+			</div>
+			<div className="text-base flex flex-col gap-y-3">
+				{comments.map(({ id, author, content, publishedAt }) => (
+					<Comment
+						key={id}
+						author={author}
+						content={content}
+						publishedAt={publishedAt}
+					/>
+				))}
+			</div>
+		</div>
+	)
+}

@@ -1,4 +1,4 @@
-import { userDTO } from '../dto/index.js'
+import { userDTO } from '@/bff/dto'
 
 export const getUser = async (loginToFind) => {
 	const response = await fetch(`http://localhost:3005/users/?login=${loginToFind}`)

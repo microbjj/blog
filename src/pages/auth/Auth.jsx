@@ -7,6 +7,7 @@ import { AuthFormError, Button, Input } from '../../components'
 import { Link, useNavigate } from 'react-router'
 import { setUser } from '../../actions/index.js'
 import { useDispatch } from 'react-redux'
+import { sessions } from '@/bff/sessions'
 
 const authSchema = yup.object().shape({
 	login: yup
@@ -55,6 +56,7 @@ export function Auth() {
 				return
 			}
 			dispatch(setUser(res))
+			sessionStorage.setItem('userData', JSON.stringify(res))
 			navigate('/')
 		} catch (error) {
 			console.error('Непредвиденная ошибка:', error)

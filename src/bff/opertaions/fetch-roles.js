@@ -5,7 +5,8 @@ import { ROLE } from '../constants'
 export const fetchRoles = async (userSession) => {
 	const accessRoles = [ROLE.ADMINISTRATOR]
 
-	if (!sessions.access(userSession, accessRoles)) {
+	const access = await sessions.access(userSession, accessRoles)
+	if (!access) {
 		return {
 			error: 'Доступ запрещен',
 			res: null,

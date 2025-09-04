@@ -13,14 +13,15 @@ export const register = async (regLogin, regPassword) => {
 	}
 
 	const newUser = await createUser(regLogin, regPassword, ROLE.READER)
-	console.log(newUser)
+	const hash = await sessions.create(newUser)
+
 	return {
 		error: null,
 		res: {
 			id: newUser.id,
 			login: newUser.login,
 			roleId: ROLE.READER,
-			session: sessions.create(newUser),
+			session: hash,
 		},
 	}
 }

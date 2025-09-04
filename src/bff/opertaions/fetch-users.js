@@ -1,11 +1,13 @@
 import { sessions } from '../sessions.js'
-import { ROLE } from '../constants'
-import { getUsers } from '../api/index.js'
+import { ROLE } from '@/constants'
+import { getUsers } from '@/bff/api'
+import { userDTO } from '@/bff/dto'
 
 export const fetchUsers = async (userSession) => {
 	const accessRoles = [ROLE.ADMINISTRATOR]
 
-	if (!sessions.access(userSession, accessRoles)) {
+	const access = await sessions.access(userSession, accessRoles)
+	if (!access) {
 		return {
 			error: 'Доступ запрещен',
 			res: null,
@@ -16,6 +18,6 @@ export const fetchUsers = async (userSession) => {
 
 	return {
 		error: null,
-		res: users,
+		res: users.map((user) => userDTO(user)),
 	}
 }
