@@ -20,7 +20,7 @@ export const fetchPost = async (id) => {
 		})
 		return {
 			error: null,
-			res: { ...postDto(responsePost), commentsWithAuthors },
+			res: { ...postDto(responsePost), comments: commentsWithAuthors },
 		}
 	} catch (error) {
 		console.log('Ошибка при получении товаров', error)

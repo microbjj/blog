@@ -242,78 +242,24 @@
     {
       "author_id": "001",
       "post_id": "005",
-      "content": "sdfsdf",
-      "published_at": "2051-07-13 10:57",
-      "id": 1
-    },
-    {
-      "author_id": "001",
-      "post_id": "006",
       "content": "123",
-      "published_at": "2063-11-08 18:22",
-      "id": 2
+      "published_at": "2059-01-03 07:44",
+      "id": 1
     },
     {
       "author_id": "001",
       "post_id": "005",
       "content": "asdasd",
-      "published_at": "2054-02-14 23:10",
+      "published_at": "2060-05-22 19:23",
+      "id": 2
+    },
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "content": "dfgdfg",
+      "published_at": "2055-10-10 00:58",
       "id": 3
-    },
-    {
-      "author_id": "001",
-      "post_id": "005",
-      "content": "xcvxcvxcv",
-      "published_at": "2052-11-01 14:50",
-      "id": 4
-    },
-    {
-      "author_id": "001",
-      "post_id": "005",
-      "content": "dfgdfgdf",
-      "published_at": "2057-12-04 13:41",
-      "id": 5
-    },
-    {
-      "author_id": "001",
-      "post_id": "005",
-      "content": "gfdhgf",
-      "published_at": "2036-01-17 06:30",
-      "id": 6
-    },
-    {
-      "author_id": "001",
-      "post_id": "005",
-      "content": "hhhh",
-      "published_at": "2034-03-28 22:05",
-      "id": 7
-    },
-    {
-      "author_id": "001",
-      "post_id": "005",
-      "content": "ghjgjghj",
-      "published_at": "2044-12-11 19:32",
-      "id": 8
-    },
-    {
-      "author_id": "001",
-      "post_id": "005",
-      "content": "ghjghjghjghj",
-      "published_at": "2061-08-04 03:30",
-      "id": 9
-    },
-    {
-      "author_id": "001",
-      "post_id": "005",
-      "content": "jhkhjk",
-      "published_at": "2043-10-15 05:37",
-      "id": 10
     }
   ],
-  "sessions": [
-    {
-      "id": "1c9c543b-10e3-4614-8bff-df891d8d494f",
-      "user_id": "001"
-    }
-  ]
+  "sessions": []
 }

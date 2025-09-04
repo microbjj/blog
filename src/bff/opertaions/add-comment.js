@@ -1,4 +1,4 @@
-import { createComment } from '@/bff/api'
+import { createComment, getUserById, getUsers } from '@/bff/api'
 import { commentDto } from '@/bff/dto/comment-dto'
 import { ROLE } from '@/constants'
 import { sessions } from '@/bff/sessions'
@@ -15,8 +15,10 @@ export const addComment = async (userSession, postId, userId, content) => {
 	}
 
 	const comment = await createComment(postId, userId, content)
+	const user = await getUserById(userId)
+
 	return {
 		error: null,
-		res: commentDto(comment),
+		res: { ...commentDto(comment), author: user.login },
 	}
 }
