@@ -1,17 +1,18 @@
 import { useState } from 'react'
-import { Comment } from '@/pages/post/components/comments/components/Comment'
 import { useDispatch, useSelector } from 'react-redux'
-import { selectUserId } from '@/selectors'
+import { selectPostComments, selectUserId } from '@/selectors'
 import { useServerRequest } from '@/hooks'
-import { addCommentAsync } from '@/actions'
+import { addCommentAsync, closeModal, openModal, removeCommentAsync } from '@/actions'
+import { Comment } from '@/pages/post/components/comment'
 
-export function Comments({ comments, postId }) {
+export function Comments({ postId }) {
 	const [newComment, setNewComment] = useState('')
 	const dispatch = useDispatch()
 	const userId = useSelector(selectUserId)
 	const requestServer = useServerRequest()
+	const comments = useSelector(selectPostComments)
 
-	const OnNewCommentAdd = (postId, userId, content) => {
+	const onNewCommentAdd = (postId, userId, content) => {
 		if (!userId) {
 			console.log('Войдите, чтобы оставлять комментарии')
 			return
@@ -23,6 +24,20 @@ export function Comments({ comments, postId }) {
 		dispatch(addCommentAsync(requestServer, postId, userId, content))
 		setNewComment('')
 	}
+
+	const onCommentDelete = (commentId) => {
+		if (!userId) {
+			console.log('Войдите, чтобы удалять комментарии')
+			return
+		}
+		dispatch(
+			openModal({
+				text: 'Удалить комментарий?',
+				commentId,
+			}),
+		)
+	}
+
 	return (
 		<div className="flex flex-col items-center w-full">
 			<div className="flex gap-x-2 mb-3">
@@ -36,16 +51,18 @@ export function Comments({ comments, postId }) {
 				<i
 					className="fa fa-paper-plane-o mt-1 cursor-pointer"
 					aria-hidden="true"
-					onClick={() => OnNewCommentAdd(postId, userId, newComment)}
+					onClick={() => onNewCommentAdd(postId, userId, newComment)}
 				></i>
 			</div>
 			<div className="text-base flex flex-col gap-y-3">
 				{comments.map(({ id, author, content, publishedAt }) => (
 					<Comment
 						key={id}
+						id={id}
 						author={author}
 						content={content}
 						publishedAt={publishedAt}
+						onCommentDelete={onCommentDelete}
 					/>
 				))}
 			</div>

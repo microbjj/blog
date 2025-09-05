@@ -1,4 +1,4 @@
-export const Comment = ({ author, content, publishedAt }) => {
+export const Comment = ({ id, author, content, publishedAt, onCommentDelete }) => {
 	return (
 		<div className="flex items-start gap-x-2">
 			<div className="flex flex-col gap-y-1 w-[550px] border px-2 py-1">
@@ -16,7 +16,11 @@ export const Comment = ({ author, content, publishedAt }) => {
 				<div>{content}</div>
 			</div>
 			<div className="text-[18px]">
-				<i className="fa fa-trash-o mt-1" aria-hidden="true"></i>
+				<i
+					className="fa fa-trash-o mt-1 cursor-pointer"
+					aria-hidden="true"
+					onClick={() => onCommentDelete(id)}
+				></i>
 			</div>
 		</div>
 	)

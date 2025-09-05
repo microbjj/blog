@@ -11,7 +11,6 @@ export function Post() {
 	const dispatch = useDispatch()
 	const requestServer = useServerRequest()
 	const post = useSelector(selectPost)
-	// const comments = useSelector(({ post }) => post.comments)
 
 	useEffect(() => {
 		dispatch(loadPostAsync(requestServer, id))
@@ -23,7 +22,7 @@ export function Post() {
 	return (
 		<div>
 			<PostContent post={post} />
-			<Comments comments={post.comments} postId={post.id} />
+			<Comments postId={post.id} />
 		</div>
 	)
 }

@@ -241,25 +241,20 @@
   "comments": [
     {
       "author_id": "001",
-      "post_id": "005",
-      "content": "123",
-      "published_at": "2059-01-03 07:44",
-      "id": 1
-    },
-    {
-      "author_id": "001",
-      "post_id": "005",
-      "content": "asdasd",
-      "published_at": "2060-05-22 19:23",
-      "id": 2
-    },
-    {
-      "author_id": "001",
       "post_id": "001",
-      "content": "dfgdfg",
-      "published_at": "2055-10-10 00:58",
+      "content": "asdasdasd",
+      "published_at": "2039-12-14 06:00",
       "id": 3
     }
   ],
-  "sessions": []
+  "sessions": [
+    {
+      "id": "e0026edc-5704-4eb7-9ff8-6ec23cc08766",
+      "user_id": "001"
+    },
+    {
+      "id": "af9ccdf8-08d7-4c03-bef5-08f584685d33",
+      "user_id": "001"
+    }
+  ]
 }

@@ -21,6 +21,14 @@ export const postReducer = (state = initPostState, action) => {
 				comments: [...state.comments, newComment],
 			}
 		}
+		case ACTION_TYPE.DELETE_COMMENT: {
+			return {
+				...state,
+				comments: state.comments.filter(
+					(comment) => comment.id !== action.payload.id,
+				),
+			}
+		}
 		default:
 			return state
 	}

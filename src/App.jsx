@@ -1,9 +1,9 @@
 import { Route, Routes } from 'react-router'
 import { Auth, Home, Post, Register, Users } from './pages'
-import { Footer, Header } from '@/components/index.js'
 import { useLayoutEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { setUser } from '@/actions'
+import { Footer, Header, Modal } from '@/components'
 
 export function App() {
 	const dispatch = useDispatch()
@@ -36,6 +36,7 @@ export function App() {
 				</Routes>
 			</Main>
 			<Footer />
+			<Modal />
 		</div>
 	)
 }
