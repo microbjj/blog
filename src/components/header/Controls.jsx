@@ -44,7 +44,7 @@ export function Controls() {
 				>
 					<i className="fa fa-backward" aria-hidden="true"></i>
 				</button>
-				<Link to="/posts" className="cursor-pointer hover:text-blue-950">
+				<Link to="/post" className="cursor-pointer hover:text-blue-950">
 					<i className="fa fa-file-text-o" aria-hidden="true"></i>
 				</Link>
 				<Link to="/users" className="cursor-pointer hover:text-blue-950">

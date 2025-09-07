@@ -30,8 +30,9 @@ export function App() {
 					<Route path="/login" element={<Auth />} />
 					<Route path="/register" element={<Register />} />
 					<Route path="/users" element={<Users />} />
-					<Route path="/posts" element={<Post />} />
+					<Route path="/post" element={<Post />} />
 					<Route path="/post/:id" element={<Post />} />
+					<Route path="/post/:id/edit" element={<Post />} />
 					<Route path="*" element={<div>Ошибка 404</div>} />
 				</Routes>
 			</Main>
