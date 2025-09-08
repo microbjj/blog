@@ -1,77 +1,104 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Input } from '@/components'
 import { SpecialPanel } from '../special-panel/SpecialPanel'
 import { sanitazeContent } from './utils/sanitaze-content'
 import { useDispatch } from 'react-redux'
-import { savePostAsync } from '@/actions'
+import { openModal, savePostAsync } from '@/actions'
 import { useNavigate } from 'react-router'
 import { useServerRequest } from '@/hooks'
 
 export function PostForm({ post }) {
-	const imageRef = useRef(null)
-	const titleRef = useRef(null)
+	const [imageUrlValue, setImageUrlValue] = useState(post.imageUrl)
+	const [titleValue, setTitleValue] = useState(post.title)
+
 	const contentRef = useRef(null)
 	const dispatch = useDispatch()
 	const navigate = useNavigate()
 	const requestServer = useServerRequest()
 
+	useLayoutEffect(() => {
+		setImageUrlValue(post.imageUrl)
+		setTitleValue(post.title)
+	}, [post.title, post.imageUrl])
+
 	const onSave = async () => {
-		const newImageUrl = imageRef.current.value
-		const newTitle = titleRef.current.value
 		const newContent = sanitazeContent(contentRef.current.innerHTML)
 
+		let nextPage = ''
 		try {
-			await dispatch(
+			nextPage = await dispatch(
 				savePostAsync(requestServer, {
 					id: post.id,
-					imageUrl: newImageUrl,
-					title: newTitle,
+					imageUrl: imageUrlValue,
+					title: titleValue,
 					content: newContent,
 				}),
 			)
 		} catch (error) {
 			console.log('savePostAsync error', error)
 		} finally {
-			navigate(`/post/${post.id}`)
+			setTitleValue('')
+			setImageUrlValue('')
+			post.id === '' ? navigate(`/post/${nextPage}`) : navigate(`/post/${post.id}`)
 		}
 	}
 
-	return (
-		<div className="flex flex-col px-20 mb-6">
-			<div className="mr-20">
-				<Input
-					ref={imageRef}
-					placeholder="Ссылка на изображение"
-					className="w-md object-contain object-top float-left mr-8 mb-4 h-60"
-					defaultValue={post.imageUrl}
-				/>
+	const onCommentDelete = (postId) => {
+		dispatch(
+			openModal({
+				text: 'Удалить статью?',
+				postId,
+			}),
+		)
+	}
 
-				<div className="flex justify-between items-start mb-4 flex-col">
-					<Input
-						ref={titleRef}
-						placeholder="Название статьи"
-						defaultValue={post.title}
-						className="text-base font-bold w-full mb-2"
-					/>
-					<SpecialPanel
-						publishedAt={post.publishedAt}
-						editButton={
-							<i
-								onClick={onSave}
-								className="fa fa-floppy-o  cursor-pointer"
-								aria-hidden="true"
-							></i>
-						}
-					/>
-				</div>
-				<div
-					ref={contentRef}
-					contentEditable={true}
-					suppressContentEditableWarning={true}
-					className="text-base whitespace-pre-line"
-				>
-					{post.content}
-				</div>
+	const date = post.publishedAt ? post.publishedAt : new Date().toISOString()
+
+	return (
+		<div className="flex flex-col px-20 gap-y-4">
+			<SpecialPanel
+				publishedAt={date}
+				editButton={
+					<i
+						onClick={onSave}
+						className="fa fa-floppy-o cursor-pointer"
+						aria-hidden="true"
+					></i>
+				}
+				deleteButton={
+					!post.publishedAt ? (
+						''
+					) : (
+						<i
+							onClick={() => onCommentDelete(post.id)}
+							className="fa fa-trash-o cursor-pointer"
+							aria-hidden="true"
+						></i>
+					)
+				}
+			/>
+			<div className="flex items-center gap-x-2">
+				<Input
+					placeholder="Ссылка на изображение"
+					className="w-full"
+					value={imageUrlValue}
+					onChange={(e) => setImageUrlValue(e.target.value)}
+				/>
+				<Input
+					placeholder="Название статьи"
+					className="text-base font-bold w-full"
+					value={titleValue}
+					onChange={(e) => setTitleValue(e.target.value)}
+				/>
+			</div>
+
+			<div
+				ref={contentRef}
+				contentEditable={true}
+				suppressContentEditableWarning={true}
+				className="text-base whitespace-pre-line border border-gray-500 py-1 px-2 rounded-md h-100 text-wrap"
+			>
+				{post.content}
 			</div>
 		</div>
 	)

@@ -1,9 +1,26 @@
 import { SpecialPanel } from '@/pages/post/components/special-panel/SpecialPanel'
 import { useNavigate } from 'react-router'
+import { openModal } from '@/actions'
+import { useDispatch } from 'react-redux'
 
 export function PostContent({ post }) {
+	const dispatch = useDispatch()
 	const navigate = useNavigate()
+
 	const onEdit = () => navigate(`/post/${post.id}/edit`)
+
+	const onCommentDelete = (postId) => {
+		dispatch(
+			openModal({
+				text: 'Удалить статью?',
+				postId,
+			}),
+		)
+	}
+
+	if (!post.id) {
+		return <div className="text-3xl">Load..</div>
+	}
 
 	return (
 		<div className="flex flex-col px-20 mb-6">
@@ -21,6 +38,13 @@ export function PostContent({ post }) {
 							<i
 								className="fa fa-pencil-square-o cursor-pointer"
 								onClick={onEdit}
+								aria-hidden="true"
+							></i>
+						}
+						deleteButton={
+							<i
+								onClick={() => onCommentDelete(post.id)}
+								className="fa fa-trash-o cursor-pointer"
 								aria-hidden="true"
 							></i>
 						}

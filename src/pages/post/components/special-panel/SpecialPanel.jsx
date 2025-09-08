@@ -1,4 +1,4 @@
-export function SpecialPanel({ publishedAt, editButton }) {
+export function SpecialPanel({ publishedAt, editButton, deleteButton }) {
 	return (
 		<div className="flex gap-x-2 items-center justify-between w-full">
 			<div className="flex gap-x-2 items-center">
@@ -9,7 +9,7 @@ export function SpecialPanel({ publishedAt, editButton }) {
 			</div>
 			<div className="flex items-center gap-x-2 text-[18px]">
 				{editButton}
-				<i className="fa fa-trash-o cursor-pointer" aria-hidden="true"></i>
+				{deleteButton}
 			</div>
 		</div>
 	)

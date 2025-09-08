@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { selectPostComments, selectUserId } from '@/selectors'
 import { useServerRequest } from '@/hooks'
-import { addCommentAsync, closeModal, openModal, removeCommentAsync } from '@/actions'
+import { addCommentAsync, openModal } from '@/actions'
 import { Comment } from '@/pages/post/components/comment'
 
 export function Comments({ postId }) {

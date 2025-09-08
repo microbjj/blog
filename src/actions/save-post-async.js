@@ -8,5 +8,6 @@ export const savePostAsync = (requestServer, newPostData) => async (dispatch) =>
 
 	if (res) {
 		dispatch(setPostData(res))
+		return res.id
 	}
 }

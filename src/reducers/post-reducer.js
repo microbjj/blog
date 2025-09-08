@@ -29,6 +29,8 @@ export const postReducer = (state = initPostState, action) => {
 				),
 			}
 		}
+		case ACTION_TYPE.RESET_POST_DATA:
+			return initPostState
 		default:
 			return state
 	}

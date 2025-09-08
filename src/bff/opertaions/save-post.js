@@ -1,6 +1,6 @@
 import { ROLE } from '@/bff/constants'
 import { sessions } from '@/bff/sessions'
-import { updatePost } from '@/bff/api'
+import { createPost, updatePost } from '@/bff/api'
 
 export const savePost = async (userSession, data) => {
 	const accessRoles = [ROLE.ADMINISTRATOR]
@@ -13,7 +13,8 @@ export const savePost = async (userSession, data) => {
 		}
 	}
 
-	const update = await updatePost(data)
+	const isCreating = data.id === ''
+	const update = isCreating ? await createPost(data) : await updatePost(data)
 
 	return {
 		error: null,

@@ -1,15 +1,19 @@
 import { Button } from '@/components'
 import { useDispatch, useSelector } from 'react-redux'
 import { selectModalCommentId, selectModalIsOpen, selectModalText } from '@/selectors'
-import { closeModal, removeCommentAsync } from '@/actions'
+import { closeModal, removeCommentAsync, removePostAsync } from '@/actions'
 import { useServerRequest } from '@/hooks'
+import { selectModalPostId } from '@/selectors/select-modal-post-id'
+import { useNavigate } from 'react-router'
 
 export function Modal() {
 	const isOpen = useSelector(selectModalIsOpen)
+	const navigate = useNavigate()
 	const text = useSelector(selectModalText)
 	const dispatch = useDispatch()
 	const requestServer = useServerRequest()
 	const commentId = useSelector(selectModalCommentId)
+	const postId = useSelector(selectModalPostId)
 
 	if (!isOpen) {
 		return null
@@ -19,9 +23,15 @@ export function Modal() {
 		dispatch(closeModal)
 	}
 
-	const onConfirm = () => {
+	const onConfirm = async () => {
 		dispatch(closeModal)
-		dispatch(removeCommentAsync(requestServer, commentId))
+		if (commentId) {
+			await dispatch(removeCommentAsync(requestServer, commentId))
+		}
+		if (postId) {
+			await dispatch(removePostAsync(requestServer, postId))
+			navigate('/')
+		}
 	}
 
 	return (

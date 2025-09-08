@@ -5,6 +5,7 @@ const initPostState = {
 		isOpen: false,
 		text: '',
 		commentId: null,
+		postId: null,
 	},
 }
 
