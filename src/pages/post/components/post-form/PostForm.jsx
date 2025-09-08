@@ -24,9 +24,8 @@ export function PostForm({ post }) {
 	const onSave = async () => {
 		const newContent = sanitazeContent(contentRef.current.innerHTML)
 
-		let nextPage = ''
 		try {
-			nextPage = await dispatch(
+			const id = await dispatch(
 				savePostAsync(requestServer, {
 					id: post.id,
 					imageUrl: imageUrlValue,
@@ -34,12 +33,12 @@ export function PostForm({ post }) {
 					content: newContent,
 				}),
 			)
+			navigate(`/post/${id}`)
 		} catch (error) {
 			console.log('savePostAsync error', error)
 		} finally {
 			setTitleValue('')
 			setImageUrlValue('')
-			post.id === '' ? navigate(`/post/${nextPage}`) : navigate(`/post/${post.id}`)
 		}
 	}
 
