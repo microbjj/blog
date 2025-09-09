@@ -9,7 +9,7 @@ export const fetchPost = async (id) => {
 
 		const users = await getUsers()
 
-		const comments = responseComments.map((dBcomment) => commentDto(dBcomment))
+		const comments = responseComments.map(commentDto)
 
 		const commentsWithAuthors = comments.map((comment) => {
 			const user = users.find((user) => user.id === comment.authorId)

@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router'
-import { Auth, Home, Post, Register, Users } from './pages'
+import { Auth, Main, Post, Register, Users } from './pages'
 import { useLayoutEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { setUser } from '@/actions'
@@ -17,16 +17,16 @@ export function App() {
 		}
 	}, [dispatch])
 
-	const Main = ({ children }) => (
+	const Page = ({ children }) => (
 		<div className="grow flex flex-col px-4 py-8 mt-30 bg-white">{children}</div>
 	)
 
 	return (
 		<div className="flex flex-col h-screen container m-auto bg-white">
 			<Header />
-			<Main>
+			<Page>
 				<Routes>
-					<Route path="/" element={<Home />} />
+					<Route path="/" element={<Main />} />
 					<Route path="/login" element={<Auth />} />
 					<Route path="/register" element={<Register />} />
 					<Route path="/users" element={<Users />} />
@@ -35,7 +35,7 @@ export function App() {
 					<Route path="/post/:id/edit" element={<Post />} />
 					<Route path="*" element={<div>Ошибка 404</div>} />
 				</Routes>
-			</Main>
+			</Page>
 			<Footer />
 			<Modal />
 		</div>

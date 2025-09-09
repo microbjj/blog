@@ -1,1 +1,2 @@
-export * from './generate-date.js'
+export * from './generate-date'
+export * from './get-comments-count'

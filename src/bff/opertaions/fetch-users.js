@@ -18,6 +18,6 @@ export const fetchUsers = async (userSession) => {
 
 	return {
 		error: null,
-		res: users.map((user) => userDTO(user)),
+		res: users.map(userDTO),
 	}
 }
