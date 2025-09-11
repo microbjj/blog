@@ -227,13 +227,6 @@
     },
     {
       "author_id": "001",
-      "post_id": "004",
-      "content": "321",
-      "published_at": "2054-02-17 11:04",
-      "id": 2
-    },
-    {
-      "author_id": "001",
       "post_id": "001",
       "content": "adsasd",
       "published_at": "2061-04-02 23:21",
@@ -245,6 +238,13 @@
       "content": "asdasd",
       "published_at": "2042-06-05 23:41",
       "id": 4
+    },
+    {
+      "author_id": "001",
+      "post_id": "004",
+      "content": "fghfgh",
+      "published_at": "2048-07-19 00:55",
+      "id": 5
     }
   ],
   "sessions": [
@@ -262,6 +262,10 @@
     },
     {
       "id": "b43b3a19-2153-4e0a-9154-99ed3a22369b",
+      "user_id": "001"
+    },
+    {
+      "id": "85de89ff-5ec9-4228-9062-7e79120c508f",
       "user_id": "001"
     }
   ]
