@@ -22,7 +22,7 @@ export function Footer() {
 		// getWeather()
 	}, [])
 	return (
-		<div className="px-10 py-4 flex justify-between items-center text-base font-bold">
+		<div className="px-10 py-4 flex justify-between items-center text-base font-bold bg-white">
 			<div className="flex flex-col gap-y-2">
 				<div>Блог веб-разработчика</div>
 				<div>web@developer.ru</div>

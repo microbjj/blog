@@ -3,10 +3,10 @@ import { postDto } from '@/bff/dto/post-dto'
 import { getCommentsCount } from '@/bff/utils'
 import { commentDto } from '@/bff/dto'
 
-export const fetchPosts = async (page, limit) => {
+export const fetchPosts = async (searchPhrase, page, limit) => {
 	try {
 		const [{ posts, links }, comments] = await Promise.all([
-			getPosts(page, limit),
+			getPosts(searchPhrase, page, limit),
 			getComments(),
 		])
 		const postsDto = posts.map(postDto)
