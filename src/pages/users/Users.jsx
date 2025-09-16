@@ -1,17 +1,26 @@
 import { UserRow } from './components/UserRow.jsx'
 import { useServerRequest } from '@/hooks/index.js'
 import { useEffect, useState } from 'react'
-import { Content } from '@/components'
+import { PrivateContent, Error } from '@/components'
 import { ROLE } from '@/constants/index.js'
+import { Loader } from '@/components/loader/Loader'
+import { checkAccess } from '@/utils'
+import { useSelector } from 'react-redux'
+import { selectUserRole } from '@/selectors'
 
 export function Users() {
 	const requestServer = useServerRequest()
 	const [roles, setRoles] = useState([])
 	const [users, setUsers] = useState([])
-	const [shoudUpdateUserList, setShoudUpdateUserList] = useState(false)
+	const [shouldUpdateUserList, setShouldUpdateUserList] = useState(false)
 	const [errorMessage, setErrorMessage] = useState(null)
+	const userRole = useSelector(selectUserRole)
 
 	useEffect(() => {
+		if (!checkAccess([ROLE.ADMINISTRATOR], userRole)) {
+			return
+		}
+
 		const fetchRoles = async () => {
 			try {
 				const [rolesRes, usersRes] = await Promise.all([
@@ -19,14 +28,9 @@ export function Users() {
 					requestServer('fetchUsers'),
 				])
 
-				if (!rolesRes || !usersRes) {
-					setErrorMessage('Сервер вернул пустой ответ')
-					return
-				}
-
 				if (usersRes.error || rolesRes.error) {
 					setErrorMessage(usersRes.error || rolesRes.error)
-					return
+					return <Error error={errorMessage} />
 				}
 
 				setUsers(usersRes.res)
@@ -37,16 +41,19 @@ export function Users() {
 			}
 		}
 		void fetchRoles()
-	}, [shoudUpdateUserList])
+	}, [shouldUpdateUserList, userRole])
 
 	const onUserDelete = async (userId) => {
 		await requestServer('deleteCurrentUser', userId)
-		setShoudUpdateUserList(!shoudUpdateUserList)
+		setShouldUpdateUserList(!shouldUpdateUserList)
+	}
+	if ((!users.length || !roles.length) && !userRole) {
+		return <Loader />
 	}
 
 	return (
 		<div className="flex flex-col self-center ">
-			<Content error={errorMessage}>
+			<PrivateContent access={[ROLE.ADMINISTRATOR]} serverError={errorMessage}>
 				<h2 className="font-bold text-xl self-center mb-4">Пользователи</h2>
 				<div className="w-xl">
 					<div className="flex mb-2 px-4">
@@ -68,7 +75,7 @@ export function Users() {
 						))}
 					</div>
 				</div>
-			</Content>
+			</PrivateContent>
 		</div>
 	)
 }

@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useServerRequest } from '@/hooks'
 import { useDispatch, useSelector } from 'react-redux'
 import { setPostIsLoading, setPosts } from '@/actions'
 import { selectPostIsLoading, selectPosts } from '@/selectors'
-import { Pagination, PostCard, Search } from './components'
 import { PAGINATION_LIMIT } from '@/constants'
 import { getLastPage } from '@/pages/main/utils/get-last-page'
 import { debounce } from '@/pages/main/utils/debounce'
+import { Loader } from '@/components'
+import { Pagination, PostCard, Search } from '@/pages/main/components'
 
 export function Main() {
 	const dispatch = useDispatch()
@@ -55,8 +56,9 @@ export function Main() {
 	}
 
 	if (isLoading) {
-		return <div>Loading posts..</div>
+		return <Loader />
 	}
+
 	return (
 		<>
 			<Search onChange={onSearch} search={search} onClear={onClear} />

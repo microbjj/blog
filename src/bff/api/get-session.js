@@ -3,5 +3,5 @@ export const getSession = async (hash) => {
 	if (response.ok) {
 		return await response.json()
 	}
-	return null // если пользователь не найден или ошибка
+	return Promise.reject(new Error('Сессии не существует'))
 }

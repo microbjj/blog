@@ -38,6 +38,10 @@ export function Comments({ postId }) {
 		)
 	}
 
+	if (!postId) {
+		return
+	}
+
 	return (
 		<div className="flex flex-col items-center w-full">
 			<div className="flex gap-x-2 mb-3">
@@ -49,7 +53,7 @@ export function Comments({ postId }) {
 					className="border w-[550px] h-[120px] px-2 py-1 resize-none"
 				></textarea>
 				<i
-					className="fa fa-paper-plane-o mt-1 cursor-pointer"
+					className="fa  mt-1 cursor-pointer fa-paper-plane-o"
 					aria-hidden="true"
 					onClick={() => onNewCommentAdd(postId, userId, newComment)}
 				></i>

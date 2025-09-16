@@ -3,7 +3,8 @@ import { Auth, Main, Post, Register, Users } from './pages'
 import { useLayoutEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { setUser } from '@/actions'
-import { Footer, Header, Modal } from '@/components'
+import { Footer, Header, Modal, Error } from '@/components'
+import { ERROR } from '@/constants'
 
 export function App() {
 	const dispatch = useDispatch()
@@ -33,7 +34,7 @@ export function App() {
 					<Route path="/post" element={<Post />} />
 					<Route path="/post/:id" element={<Post />} />
 					<Route path="/post/:id/edit" element={<Post />} />
-					<Route path="*" element={<div>Ошибка 404</div>} />
+					<Route path="*" element={<Error error={ERROR.PAGE_NOT_EXIST} />} />
 				</Routes>
 			</Page>
 			<Footer />

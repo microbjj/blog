@@ -11,8 +11,13 @@ export const sessions = {
 		await deleteSession(hash)
 	},
 	async access(hash, accessRoles) {
-		const { user_id } = await getSession(hash)
-		const user = await getUserById(user_id)
-		return !!user && accessRoles.includes(user.role_id)
+		try {
+			const session = await getSession(hash)
+			const user = await getUserById(session.user_id)
+
+			return !!user && accessRoles.includes(user.role_id)
+		} catch (error) {
+			return null
+		}
 	},
 }

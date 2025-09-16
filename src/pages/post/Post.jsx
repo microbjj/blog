@@ -1,14 +1,19 @@
 import { Comments, PostContent, PostForm } from '@/pages/post/components'
 import { useDispatch, useSelector } from 'react-redux'
 import { useMatch, useParams } from 'react-router'
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { useServerRequest } from '@/hooks'
 import { loadPostAsync } from '@/actions'
 import { selectPost } from '@/selectors/select-post'
 import { RESET_POST_DATA } from '@/actions/reset-post-data'
+import { Error, PrivateContent } from '@/components'
+import { ROLE } from '@/constants'
 
 export function Post() {
 	const { id } = useParams()
+
+	const [errorMessage, setErrorMessage] = useState('')
+
 	const isEditing = useMatch('/post/:id/edit')
 	const isCreating = useMatch('/post')
 	const dispatch = useDispatch()
@@ -23,19 +28,27 @@ export function Post() {
 		if (isCreating) {
 			return
 		}
-		dispatch(loadPostAsync(requestServer, id))
+		const response = async () => {
+			const error = await dispatch(loadPostAsync(requestServer, id))
+			if (error) {
+				setErrorMessage(error.message)
+			}
+		}
+		void response()
 	}, [id])
 
-	return (
-		<div>
-			{isCreating || isEditing ? (
-				<PostForm post={post} />
-			) : (
-				<>
-					<PostContent post={post} />
-					<Comments postId={post.id} />
-				</>
-			)}
-		</div>
+	if (errorMessage) {
+		return <Error error={errorMessage} />
+	}
+
+	return isCreating || isEditing ? (
+		<PrivateContent access={[ROLE.ADMINISTRATOR]}>
+			<PostForm post={post} />
+		</PrivateContent>
+	) : (
+		<>
+			<PostContent post={post} />
+			<Comments postId={post.id} />
+		</>
 	)
 }

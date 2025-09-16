@@ -4,13 +4,13 @@ import { commentDto } from '@/bff/dto/comment-dto'
 
 export const fetchPost = async (id) => {
 	try {
-		const responsePost = await getPost(id)
-		const responseComments = await getComments(id)
-
-		const users = await getUsers()
+		const [responsePost, responseComments, users] = await Promise.all([
+			getPost(id),
+			getComments(id),
+			getUsers(),
+		])
 
 		const comments = responseComments.map(commentDto)
-
 		const commentsWithAuthors = comments.map((comment) => {
 			const user = users.find((user) => user.id === comment.authorId)
 			return {
@@ -19,11 +19,15 @@ export const fetchPost = async (id) => {
 			}
 		})
 		return {
-			error: null,
 			res: { ...postDto(responsePost), comments: commentsWithAuthors },
+			error: null,
 		}
 	} catch (error) {
-		console.log('Ошибка при получении товаров', error)
-		return null
+		return {
+			res: null,
+			error: {
+				message: error.message,
+			},
+		}
 	}
 }

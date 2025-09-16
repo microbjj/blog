@@ -23,7 +23,7 @@ export const fetchPosts = async (searchPhrase, page, limit) => {
 			},
 		}
 	} catch (error) {
-		console.log('Ошибка при получении постов', error)
+		console.log('Ошибка при получении статей', error)
 		return null
 	}
 }

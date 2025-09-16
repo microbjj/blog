@@ -2,6 +2,7 @@ import { SpecialPanel } from '@/pages/post/components/special-panel/SpecialPanel
 import { useNavigate } from 'react-router'
 import { openModal } from '@/actions'
 import { useDispatch } from 'react-redux'
+import { Loader } from '@/components'
 
 export function PostContent({ post }) {
 	const dispatch = useDispatch()
@@ -19,7 +20,7 @@ export function PostContent({ post }) {
 	}
 
 	if (!post.id) {
-		return <div className="text-3xl">Load..</div>
+		return <Loader />
 	}
 
 	return (

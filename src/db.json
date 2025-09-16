@@ -6,6 +6,13 @@
       "password": "123123",
       "registered_at": "2025-07-10",
       "role_id": 0
+    },
+    {
+      "login": "jouleak",
+      "password": "123123",
+      "registered_at": "2053-11-24 22:34",
+      "role_id": 2,
+      "id": "W7AXV8B"
     }
   ],
   "roles": [
@@ -245,6 +252,34 @@
       "content": "fghfgh",
       "published_at": "2048-07-19 00:55",
       "id": 5
+    },
+    {
+      "author_id": "001",
+      "post_id": "003",
+      "content": "asd",
+      "published_at": "2035-12-02 21:19",
+      "id": 6
+    },
+    {
+      "author_id": "001",
+      "post_id": "003",
+      "content": "asdasd",
+      "published_at": "2058-02-17 18:10",
+      "id": 7
+    },
+    {
+      "author_id": "001",
+      "post_id": "003",
+      "content": "adasd",
+      "published_at": "2035-08-07 21:50",
+      "id": 8
+    },
+    {
+      "author_id": "W7AXV8B",
+      "post_id": "003",
+      "content": "sdfsdf",
+      "published_at": "2061-07-30 11:41",
+      "id": 9
     }
   ],
   "sessions": [
@@ -267,6 +302,14 @@
     {
       "id": "85de89ff-5ec9-4228-9062-7e79120c508f",
       "user_id": "001"
+    },
+    {
+      "id": "3d7cee3b-14df-4f5e-89cc-16a92eafea45",
+      "user_id": "001"
+    },
+    {
+      "id": "6a55bfb7-a49f-4daa-a6c5-e7bd5e810494",
+      "user_id": "W7AXV8B"
     }
   ]
 }
