@@ -18,7 +18,7 @@ export const addComment = async (userSession, postId, userId, content) => {
 	const user = await getUserById(userId)
 
 	return {
-		error: null,
 		res: { ...commentDto(comment), author: user.login },
+		error: null,
 	}
 }

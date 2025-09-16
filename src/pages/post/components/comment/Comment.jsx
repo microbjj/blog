@@ -1,4 +1,14 @@
+import { checkAccess } from '@/utils'
+import { ROLE } from '@/constants'
+import { useSelector } from 'react-redux'
+import { selectUserRole } from '@/selectors'
+
 export const Comment = ({ id, author, content, publishedAt, onCommentDelete }) => {
+	const userRole = useSelector(selectUserRole)
+	const isAdministratorOrModerator = checkAccess(
+		[ROLE.ADMINISTRATOR, ROLE.MODERATOR],
+		userRole,
+	)
 	return (
 		<div className="flex items-start gap-x-2">
 			<div className="flex flex-col gap-y-1 w-[550px] border px-2 py-1">
@@ -15,13 +25,15 @@ export const Comment = ({ id, author, content, publishedAt, onCommentDelete }) =
 				</div>
 				<div>{content}</div>
 			</div>
-			<div className="text-[18px]">
-				<i
-					className="fa fa-trash-o mt-1 cursor-pointer"
-					aria-hidden="true"
-					onClick={() => onCommentDelete(id)}
-				></i>
-			</div>
+			{isAdministratorOrModerator && (
+				<div className="text-[18px]">
+					<i
+						className="fa fa-trash-o mt-1 cursor-pointer"
+						aria-hidden="true"
+						onClick={() => onCommentDelete(id)}
+					></i>
+				</div>
+			)}
 		</div>
 	)
 }

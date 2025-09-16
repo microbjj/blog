@@ -55,27 +55,33 @@ export function PostForm({ post }) {
 
 	return (
 		<div className="flex flex-col px-20 gap-y-4">
-			<SpecialPanel
-				publishedAt={date}
-				editButton={
-					<i
-						onClick={onSave}
-						className="fa fa-floppy-o cursor-pointer"
-						aria-hidden="true"
-					></i>
-				}
-				deleteButton={
-					!post.publishedAt ? (
-						''
-					) : (
+			<div className="flex justify-between">
+				<span className="text-sm text-gray-700 flex gap-x-1 items-center">
+					<i className="fa fa-calendar-o" aria-hidden="true"></i>
+					{new Date(post.publishedAt).toLocaleDateString('ru-RU')}
+				</span>
+				<SpecialPanel
+					publishedAt={date}
+					editButton={
 						<i
-							onClick={() => onCommentDelete(post.id)}
-							className="fa fa-trash-o cursor-pointer"
+							onClick={onSave}
+							className="fa fa-floppy-o cursor-pointer"
 							aria-hidden="true"
 						></i>
-					)
-				}
-			/>
+					}
+					deleteButton={
+						!post.publishedAt ? (
+							''
+						) : (
+							<i
+								onClick={() => onCommentDelete(post.id)}
+								className="fa fa-trash-o cursor-pointer"
+								aria-hidden="true"
+							></i>
+						)
+					}
+				/>
+			</div>
 			<div className="flex items-center gap-x-2">
 				<Input
 					placeholder="Ссылка на изображение"

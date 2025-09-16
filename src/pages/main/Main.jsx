@@ -39,7 +39,7 @@ export function Main() {
 				} catch (error) {
 					console.log('Ошибка при загрузке постов:', error)
 				}
-			}, 2000),
+			}, 500),
 		[dispatch, requestServer],
 	)
 
@@ -79,7 +79,7 @@ export function Main() {
 				<div className="mx-auto mt-10">По данному запросу статей не найдено.</div>
 			)}
 
-			{lastPage > 1 && (
+			{!isLoading && lastPage > 1 && (
 				<Pagination page={page} setPage={setPage} lastPage={lastPage} />
 			)}
 		</>

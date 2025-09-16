@@ -4,6 +4,7 @@ import { SelectUserLogin, selectUserRole, SelectUserSession } from '@/selectors'
 import { ROLE } from '@/constants'
 import { logout } from '@/actions'
 import { Button } from '@/components'
+import { checkAccess } from '@/utils'
 
 export function Controls() {
 	const navigate = useNavigate()
@@ -18,6 +19,8 @@ export function Controls() {
 		sessionStorage.removeItem('userData')
 		navigate('login')
 	}
+
+	const isAdministrator = checkAccess([ROLE.ADMINISTRATOR], roleId)
 
 	return (
 		<div className="flex flex-col gap-y-2 w-[215px] items-end">
@@ -44,12 +47,16 @@ export function Controls() {
 				>
 					<i className="fa fa-backward" aria-hidden="true"></i>
 				</button>
-				<Link to="/post" className="cursor-pointer hover:text-blue-950">
-					<i className="fa fa-file-text-o" aria-hidden="true"></i>
-				</Link>
-				<Link to="/users" className="cursor-pointer hover:text-blue-950">
-					<i className="fa fa-users" aria-hidden="true"></i>
-				</Link>
+				{isAdministrator && (
+					<>
+						<Link to="/post" className="cursor-pointer hover:text-blue-950">
+							<i className="fa fa-file-text-o" aria-hidden="true"></i>
+						</Link>
+						<Link to="/users" className="cursor-pointer hover:text-blue-950">
+							<i className="fa fa-users" aria-hidden="true"></i>
+						</Link>
+					</>
+				)}
 			</div>
 		</div>
 	)
