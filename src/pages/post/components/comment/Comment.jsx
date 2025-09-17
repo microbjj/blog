@@ -2,6 +2,7 @@ import { checkAccess } from '@/utils'
 import { ROLE } from '@/constants'
 import { useSelector } from 'react-redux'
 import { selectUserRole } from '@/selectors'
+import PropTypes from 'prop-types'
 
 export const Comment = ({ id, author, content, publishedAt, onCommentDelete }) => {
 	const userRole = useSelector(selectUserRole)
@@ -36,4 +37,12 @@ export const Comment = ({ id, author, content, publishedAt, onCommentDelete }) =
 			)}
 		</div>
 	)
+}
+
+Comment.propTypes = {
+	id: PropTypes.number.isRequired,
+	author: PropTypes.string.isRequired,
+	content: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+	onCommentDelete: PropTypes.func.isRequired,
 }

@@ -1,4 +1,5 @@
 import { Button } from '@/components'
+import PropTypes from 'prop-types'
 
 export function Pagination({ page, setPage, lastPage }) {
 	return (
@@ -20,4 +21,10 @@ export function Pagination({ page, setPage, lastPage }) {
 			</Button>
 		</div>
 	)
+}
+
+Pagination.propTypes = {
+	page: PropTypes.number.isRequired,
+	setPage: PropTypes.func.isRequired,
+	lastPage: PropTypes.number.isRequired,
 }

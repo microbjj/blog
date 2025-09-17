@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import PropTypes from 'prop-types'
 
 export function Button({ children, className, ...props }) {
 	return (
@@ -12,4 +13,8 @@ export function Button({ children, className, ...props }) {
 			{children}
 		</button>
 	)
+}
+
+Button.propTypes = {
+	children: PropTypes.node.isRequired,
 }

@@ -5,6 +5,7 @@ import { useServerRequest } from '@/hooks'
 import { addCommentAsync, openModal } from '@/actions'
 import { Comment } from '@/pages/post/components/comment'
 import { ROLE } from '@/constants'
+import PropTypes from 'prop-types'
 
 export function Comments({ postId }) {
 	const [newComment, setNewComment] = useState('')
@@ -76,4 +77,8 @@ export function Comments({ postId }) {
 			</div>
 		</div>
 	)
+}
+
+Comments.propTypes = {
+	postId: PropTypes.string.isRequired,
 }

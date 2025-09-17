@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { useServerRequest } from '../../../hooks/index.js'
+import { useServerRequest } from '@/hooks'
+import PropTypes from 'prop-types'
+import { PROP_TYPE } from '@/constants'
 
 export function UserRow({
 	login,
@@ -65,4 +67,13 @@ export function UserRow({
 			</button>
 		</div>
 	)
+}
+
+UserRow.propTypes = {
+	login: PropTypes.string.isRequired,
+	registeredAt: PropTypes.string.isRequired,
+	roleId: PROP_TYPE.ROLE_ID.isRequired,
+	roles: PropTypes.arrayOf(PROP_TYPE.ROLE).isRequired,
+	id: PropTypes.string.isRequired,
+	onCurrentUserDelete: PropTypes.func.isRequired,
 }

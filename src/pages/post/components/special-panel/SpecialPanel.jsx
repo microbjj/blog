@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types'
+
 export function SpecialPanel({ editButton, deleteButton }) {
 	return (
 		<div className="flex gap-x-2 items-center">
@@ -7,4 +9,9 @@ export function SpecialPanel({ editButton, deleteButton }) {
 			</div>
 		</div>
 	)
+}
+
+SpecialPanel.propTypes = {
+	editButton: PropTypes.node.isRequired,
+	deleteButton: PropTypes.node.isRequired,
 }

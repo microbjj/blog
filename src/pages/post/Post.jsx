@@ -8,7 +8,6 @@ import { selectPost } from '@/selectors/select-post'
 import { RESET_POST_DATA } from '@/actions/reset-post-data'
 import { Error, PrivateContent } from '@/components'
 import { ROLE } from '@/constants'
-import { selectUserRole } from '@/selectors'
 
 export function Post() {
 	const { id } = useParams()

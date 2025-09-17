@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux'
 import { openModal, savePostAsync } from '@/actions'
 import { useNavigate } from 'react-router'
 import { useServerRequest } from '@/hooks'
+import { PROP_TYPE } from '@/constants'
 
 export function PostForm({ post }) {
 	const [imageUrlValue, setImageUrlValue] = useState(post.imageUrl)
@@ -107,4 +108,8 @@ export function PostForm({ post }) {
 			</div>
 		</div>
 	)
+}
+
+PostForm.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
 }

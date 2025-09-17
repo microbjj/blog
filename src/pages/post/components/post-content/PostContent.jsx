@@ -4,7 +4,7 @@ import { openModal } from '@/actions'
 import { useDispatch, useSelector } from 'react-redux'
 import { Loader } from '@/components'
 import { checkAccess } from '@/utils'
-import { ROLE } from '@/constants'
+import { PROP_TYPE, ROLE } from '@/constants'
 import { selectUserRole } from '@/selectors'
 
 export function PostContent({ post }) {
@@ -70,4 +70,8 @@ export function PostContent({ post }) {
 			</div>
 		</div>
 	)
+}
+
+PostContent.propTypes = {
+	post: PROP_TYPE.POST.isRequired,
 }

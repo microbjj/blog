@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types'
+
 export function Error({ error }) {
 	return (
 		error && (
@@ -13,4 +15,8 @@ export function Error({ error }) {
 			</div>
 		)
 	)
+}
+
+Error.propTypes = {
+	error: PropTypes.string,
 }

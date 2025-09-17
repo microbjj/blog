@@ -1,4 +1,5 @@
 import { Input } from '@/components'
+import PropTypes from 'prop-types'
 
 export function Search({ onChange, search, onClear }) {
 	return (
@@ -20,4 +21,10 @@ export function Search({ onChange, search, onClear }) {
 			<i className="fa fa-search" aria-hidden="true"></i>
 		</div>
 	)
+}
+
+Search.propTypes = {
+	onChange: PropTypes.func.isRequired,
+	search: PropTypes.string.isRequired,
+	onClear: PropTypes.func.isRequired,
 }

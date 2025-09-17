@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import PropTypes from 'prop-types'
 
 export function PostCard({ id, title, commentsCount, publishedAt, imageUrl }) {
 	const shortTitle = title.length > 28 ? title.slice(0, 26) + '..' : title
@@ -25,4 +26,12 @@ export function PostCard({ id, title, commentsCount, publishedAt, imageUrl }) {
 			</div>
 		</Link>
 	)
+}
+
+PostCard.propTypes = {
+	id: PropTypes.string.isRequired,
+	title: PropTypes.string.isRequired,
+	commentsCount: PropTypes.number.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+	imageUrl: PropTypes.string.isRequired,
 }
